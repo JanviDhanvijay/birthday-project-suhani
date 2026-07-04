@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Best Friend 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ffd1dc,#e6e6fa,#ffefd5);
+font-family:'Quicksand',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+cursor:none;
+}
+
+/* Cursor */
+.heart-cursor{
+position:fixed;
+pointer-events:none;
+z-index:9999;
+font-size:1.5rem;
+transform:translate(-50%,-50%);
+}
+
+/* Main Box */
+.proposal-container{
+background:rgba(255,255,255,0.95);
+border-radius:30px;
+padding:2rem;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+text-align:center;
+max-width:500px;
+width:90%;
+}
+
+h1{
+font-family:'Dancing Script';
+font-size:3.5rem;
+color:#ff69b4;
+}
+
+.question{
+font-size:1.6rem;
+margin-top:1rem;
+color:#ff69b4;
+}
+
+/* Buttons */
+.button-container{
+margin-top:2rem;
+position:relative;
+height:80px;
+}
+
+.btn{
+padding:1rem 2rem;
+border:none;
+border-radius:50px;
+font-size:1.2rem;
+cursor:pointer;
+}
+
+.btn-yes{
+background:#ff69b4;
+color:white;
+}
+
+.btn-no{
+background:#777;
+color:white;
+position:absolute;
+}
+
+/* Success */
+.success-message{
+display:none;
+}
+
+.success-message h2{
+font-family:'Dancing Script';
+font-size:2.5rem;
+color:#ff69b4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-cursor" id="cursor">💖</div>
+
+<div class="proposal-container">
+
+<div id="proposalContent">
+
+<h1>My Best Friend 💖</h1>
+
+<img src="https://media.giphy.com/media/26u4cqiYI30juCOGY/giphy.gif" width="250">
+
+<div class="question" id="question">
+7 years of friendship 💕<br>
+Will you be my best friend forever? 🥺
+</div>
+
+<div class="button-container">
+<button class="btn btn-yes" onclick="yesClick()">Yes 💖</button>
+<button class="btn btn-no" id="noBtn" onclick="moveNo()">No 😢</button>
+</div>
+
+</div>
+
+<div class="success-message" id="success">
+<h2>Yayyyy Bestieee 💕</h2>
+<p>
+You are my forever person 🥺💖<br>
+7 years and still going strong 💫<br>
+Thank you for being my happiness 💕
+</p>
+</div>
+
+</div>
+
+<script>
+
+// cursor
+document.addEventListener("mousemove",(e)=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+// funny questions
+const questions=[
+"Are you sure bestie? 🥺",
+"Think about our memories 💭",
+"Who will listen your secrets? 😭",
+"Who will fight with you daily? 😂",
+"You can’t replace me 😏",
+"Say yes na please 💕"
+];
+
+let i=0;
+let count=0;
+
+function moveNo(){
+const btn=document.getElementById("noBtn");
+
+btn.style.left=Math.random()*200+"px";
+btn.style.top=Math.random()*50+"px";
+
+document.getElementById("question").innerText=questions[i%questions.length];
+i++;
+count++;
+}
+
+function yesClick(){
+if(count<3){
+alert("Pehle thoda mana toh karo 😤😂");
+return;
+}
+
+document.getElementById("proposalContent").style.display="none";
+document.getElementById("success").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
